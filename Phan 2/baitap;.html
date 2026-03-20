@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rikkei Tech Hub</title>
+
+    <script>
+        // cái này để khắc phục cạm bẫy FOUC
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "dark") {
+        document.documentElement.classList.add("dark-mode");
+      }
+    </script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        color: #000000;
+        margin: 100px 300px;
+        border: 2px solid black;
+        transition: 0.4s;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 30px 30px 20px;
+      }
+
+      .icon {
+        font-size: 25px;
+        cursor: pointer;
+      }
+
+      .section {
+        padding: 25px 30px;
+        margin: 10px 30px 30px;
+        background-color: #f7f8f9;
+        border-radius: 12px;
+        transition: 0.4s;
+      }
+
+      .img {
+        width: 100%;
+        margin: 30px 0px;
+        border-radius: 6px;
+        transition: 0.4s;
+      }
+
+      .content {
+        line-height: 30px;
+        font-size: 15px;
+        text-align: justify;
+      }
+
+      .dark-mode body {
+        background-color: #121212;
+        color: #e0e0e0;
+        border: 2px solid #333;
+      }
+
+      .dark-mode .section {
+        background-color: #1e1e1e;
+      }
+
+      .dark-mode .img {
+        filter: brightness(0.8); /* Em tham khảo cái này để làm tối ảnh ^^ */
+      }
+
+      @media (max-width: 1024px) {
+        body {
+          margin: 50px 50px;
+        }
+      }
+      @media (max-width: 600px) {
+        body {
+          margin: 10px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <h1>Rikkei Tech Hub</h1>
+      <div id="theme-toggle" class="icon">☀️</div>
+    </header>
+
+    <section class="section">
+      <h2>AI đang thay đổi ngành công nghệ Việt Nam như thế nào?</h2>
+      <img
+        src="./hinhanh.png"
+        alt="Hinh anh AI"
+        class="img"
+      />
+
+      <div class="content">
+        Trong những năm gần đây, trí tuệ nhân tạo (AI) đã không còn là khái niệm
+        xa vời. Tại Việt Nam, hàng loạt startup và doanh nghiệp lớn đã bắt đầu
+        tích hợp AI vào sản phẩm và quy trình vận hành.
+      </div>
+      <br />
+      <div class="content">
+        Từ trợ lý ảo, phân tích dữ liệu kinh doanh, nhận diện hình ảnh, đến tối
+        ưu hóa chuỗi cung ứng — AI đang hiện diện ở hầu hết các lĩnh vực. Đặc
+        biệt, sau đại dịch, nhu cầu chuyển đổi số tăng vọt đã thúc đẩy làn sóng
+        ứng dụng AI mạnh mẽ hơn bao giờ hết.
+      </div>
+      <br />
+      <div class="content">
+        Tuy nhiên, thách thức lớn nhất không phải là công nghệ, mà là con người:
+        thiếu nhân lực chất lượng cao, nhận thức về đạo đức AI còn hạn chế, và
+        nguy cơ mất việc làm ở một số ngành truyền thống.
+      </div>
+    </section>
+
+    <script>
+      const themeBtn = document.getElementById("theme-toggle");
+      const rootElement = document.documentElement;
+
+      const updateIcon = () => {
+        const currentTheme = localStorage.getItem("theme");
+
+        if (currentTheme === "dark") {
+          themeBtn.innerHTML = "🌙";
+        } else {
+          themeBtn.innerHTML = "☀️";
+        }
+      };
+
+      updateIcon();
+
+      themeBtn.onclick = () => {
+        const currentTheme = localStorage.getItem("theme");
+
+        if (currentTheme === "dark") {
+          rootElement.classList.remove("dark-mode");
+          localStorage.setItem("theme", "light");
+        } else {
+          rootElement.classList.add("dark-mode");
+          localStorage.setItem("theme", "dark");
+        }
+
+        updateIcon();
+      };
+    </script>
+  </body>
+</html>
